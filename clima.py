@@ -18,4 +18,4 @@ pronostico = requests.get(
     },
 ).json()
 
-print(pronostico["daily"])
+print(pronostico["daily"]["precipitation_probability_max"][1])
