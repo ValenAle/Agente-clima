@@ -51,6 +51,19 @@ def crear_recordatorio(texto: str, fecha: str, hora: str):
         guardar_recordatorios()
         return {"mensaje": "Recordatorio agregado", "recordatorio": recordatorio}
 
+def listar_recordatorios():
+    """Lista todos los recordatorios"""
+    return recordatorios
+
 def guardar_recordatorios():
     with open("recordatorios.json", "w", encoding="utf-8") as archivo:
         json.dump(recordatorios, archivo, ensure_ascii=False, indent=2)
+
+def cargar_recordatorios():
+    try:
+        with open("recordatorios.json", "r", encoding="utf-8") as archivo:
+            recordatorios.extend(json.load(archivo))
+    except FileNotFoundError:
+        print("No existen recordatorios previos.")
+
+cargar_recordatorios()
