@@ -1,6 +1,7 @@
 from google import genai
 from datetime import date
 from google.genai import types
+from google.genai import errors
 from agente import consultar_clima, crear_recordatorio, recordatorios
 
 client = genai.Client()
@@ -13,9 +14,14 @@ chat = client.chats.create(
     ),
 )
 
-respuesta = chat.send_message(
-    "Si mañana llueve en Córdoba, Argentina, recuérdame a las 8 llevar paraguas"
-)
+while True:
+    try:
+        mensaje = input("Tú: ")
+        if mensaje == "salir":
+            break
 
-print(respuesta.text)
+        respuesta = chat.send_message(mensaje)
+        print("Agente:", respuesta.text)
+    except errors.APIError as e:
+        print("No pude resolver tu consulta. Código de error:", e.code)
 print(recordatorios)
