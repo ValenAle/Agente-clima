@@ -8,6 +8,8 @@ datos = respuesta.json()
 lugar = datos["results"][0]
 print(lugar["latitude"], lugar["longitude"])
 
+fecha = "2026-12-29"
+
 pronostico = requests.get(
     "https://api.open-meteo.com/v1/forecast",
     params={
@@ -18,4 +20,10 @@ pronostico = requests.get(
     },
 ).json()
 
-print(pronostico["daily"]["precipitation_probability_max"][1])
+fechas = pronostico["daily"]["time"]
+if fecha not in fechas:
+    print("Fecha no disponible en el pronóstico")
+else:
+    posicion = fechas.index(fecha)
+    print(pronostico["daily"]["precipitation_probability_max"][posicion])
+    print(pronostico["daily"]["temperature_2m_max"][posicion])
