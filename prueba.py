@@ -24,4 +24,3 @@ while True:
         print("Agente:", respuesta.text)
     except errors.APIError as e:
         print("No pude resolver tu consulta. Código de error:", e.code)
-print(recordatorios)

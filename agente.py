@@ -1,4 +1,5 @@
 import requests
+import json
 
 recordatorios = []
 
@@ -47,5 +48,9 @@ def crear_recordatorio(texto: str, fecha: str, hora: str):
         return {"error": "Recordatorio ya está en la lista"}
     if recordatorio not in recordatorios:
         recordatorios.append(recordatorio)
+        guardar_recordatorios()
         return {"mensaje": "Recordatorio agregado", "recordatorio": recordatorio}
 
+def guardar_recordatorios():
+    with open("recordatorios.json", "w", encoding="utf-8") as archivo:
+        json.dump(recordatorios, archivo, ensure_ascii=False, indent=2)
