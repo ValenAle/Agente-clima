@@ -6,11 +6,11 @@ Agente en Python que conversa por la terminal, consulta el pronóstico real y cr
 
 El modelo decide qué herramienta usar según lo que se le pide:
 
-| `consultar_clima` | Devuelve la temperatura máxima y la probabilidad de lluvia de una ciudad argentina en una fecha |
-| `crear_recordatorio` | Guarda un recordatorio con texto, fecha y hora |
-| `listar_recordatorios` | Devuelve los recordatorios guardados |
-
-Los recordatorios se guardan en `recordatorios.json`, así que se conservan entre sesiones.
+### Funciones
+ 
+- `consultar_clima`: devuelve la temperatura máxima y la probabilidad de lluvia de una ciudad argentina en una fecha.
+- `crear_recordatorio`: guarda un recordatorio con texto, fecha y hora.
+- `listar_recordatorios`: devuelve los recordatorios guardados.
 
 ## Cómo ejecutarlo
 
