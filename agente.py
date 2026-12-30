@@ -46,10 +46,9 @@ def crear_recordatorio(texto: str, fecha: str, hora: str):
     recordatorio = {"texto": texto, "fecha": fecha, "hora": hora}
     if recordatorio in recordatorios:
         return {"error": "Recordatorio ya está en la lista"}
-    if recordatorio not in recordatorios:
-        recordatorios.append(recordatorio)
-        guardar_recordatorios()
-        return {"mensaje": "Recordatorio agregado", "recordatorio": recordatorio}
+    recordatorios.append(recordatorio)
+    guardar_recordatorios()
+    return {"mensaje": "Recordatorio agregado", "recordatorio": recordatorio}
 
 def listar_recordatorios():
     """Lista todos los recordatorios"""
